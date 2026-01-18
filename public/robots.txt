@@ -1,0 +1,10 @@
+# robots.txt for Solia
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://trysolia.com/sitemap.xml
+
+# Disallow API routes
+Disallow: /api/
