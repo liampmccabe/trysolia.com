@@ -58,27 +58,24 @@ export default async function BlogPostPage({ params }: Props) {
       // Check for inline code `text`
       const codeMatch = remaining.match(/`([^`]+)`/);
 
-      let nextMatch: { index: number; length: number; node: React.ReactNode } | null = null;
+      type MatchResult = { index: number; length: number; node: React.ReactNode };
+      let nextMatch: MatchResult | null = null;
 
       if (boldMatch && boldMatch.index !== undefined) {
-        const candidate = {
+        nextMatch = {
           index: boldMatch.index,
           length: boldMatch[0].length,
           node: <strong key={key++} className="font-semibold text-light-900">{boldMatch[1]}</strong>
         };
-        if (!nextMatch || candidate.index < nextMatch.index) {
-          nextMatch = candidate;
-        }
       }
 
       if (codeMatch && codeMatch.index !== undefined) {
-        const candidate = {
-          index: codeMatch.index,
-          length: codeMatch[0].length,
-          node: <code key={key++} className="bg-light-200 px-1.5 py-0.5 rounded text-sm font-mono">{codeMatch[1]}</code>
-        };
-        if (!nextMatch || candidate.index < nextMatch.index) {
-          nextMatch = candidate;
+        if (nextMatch === null || codeMatch.index < nextMatch.index) {
+          nextMatch = {
+            index: codeMatch.index,
+            length: codeMatch[0].length,
+            node: <code key={key++} className="bg-light-200 px-1.5 py-0.5 rounded text-sm font-mono">{codeMatch[1]}</code>
+          };
         }
       }
 
